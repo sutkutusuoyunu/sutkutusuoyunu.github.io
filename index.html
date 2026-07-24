@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -62,12 +61,40 @@
 
   .footer-line { font-size: 0.6rem; letter-spacing: 2px; color: rgba(255,255,255,0.1); font-family: 'Cinzel', serif; text-transform: uppercase; }
 
-  @media (max-width: 480px) { .features-grid { grid-template-columns: 1fr; } h1 { font-size: 1.6rem; } }
+  /* login button */
+  #loginButton {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    transition: all 0.22s ease;
+  }
+  #loginButton:hover {
+    color: #fff;
+    border-color: rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 480px) { .features-grid { grid-template-columns: 1fr; } h1 { font-size: 1.6rem; } #loginButton { top: 14px; right: 14px; font-size: 0.62rem; padding: 0.45rem 0.9rem; } }
 </style>
 </head>
 <body>
 
 <div class="stars" id="stars"></div>
+
+<a id="loginButton" href="https://sutkutusuoyunu.github.io/login/">Giriş Yap</a>
 
 <div class="page">
   <div class="header">
@@ -103,8 +130,8 @@
       <div class="card-left">
         <div class="card-icon"><img src="docs.png" alt="Documentation"></div>
         <div>
-          <div class="card-title">Documentation</div>
-          <div class="card-desc">Okuyun</div>
+          <div class="card-title">Documentation ve Forum</div>
+          <div class="card-desc">Forumumuz</div>
         </div>
       </div>
       <div class="card-arrow">→</div>
