@@ -88,7 +88,63 @@
     transform: translateY(-1px);
   }
 
-  @media (max-width: 480px) { .features-grid { grid-template-columns: 1fr; } h1 { font-size: 1.6rem; } #loginButton { top: 14px; right: 14px; font-size: 0.62rem; padding: 0.45rem 0.9rem; } }
+  #userPill {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    display: none;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: 'Cinzel', serif;
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    padding: 0.4rem 0.5rem 0.4rem 0.4rem;
+    border-radius: 999px;
+  }
+  #userPill.show { display: flex; }
+  #userPill img {
+    width: 26px; height: 26px; border-radius: 50%;
+    object-fit: cover; background: rgba(255,255,255,0.08);
+    border: 0.5px solid rgba(255,255,255,0.15);
+  }
+  #userPill .nick {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.8);
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #userPill button {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid rgba(255,255,255,0.12);
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  #userPill button:hover {
+    color: #fff;
+    border-color: rgba(255,90,90,0.5);
+    background: rgba(255,90,90,0.12);
+  }
+
+  @media (max-width: 480px) {
+    .features-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 1.6rem; }
+    #loginButton { top: 14px; right: 14px; font-size: 0.62rem; padding: 0.45rem 0.9rem; }
+    #userPill { top: 14px; right: 14px; }
+    #userPill .nick { max-width: 70px; }
+  }
 </style>
 </head>
 <body>
@@ -96,6 +152,12 @@
 <div class="stars" id="stars"></div>
 
 <a id="loginButton" href="https://sutkutusuoyunu.github.io/login/">Giriş Yap</a>
+
+<div id="userPill">
+  <img id="userPillAvatar" src="" alt="">
+  <span class="nick" id="userPillNick"></span>
+  <button id="userPillLogout">Çıkış</button>
+</div>
 
 <div class="page">
   <div class="header">
@@ -177,6 +239,86 @@
     const sz = Math.random() * 2 + 0.5;
     el.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:-${Math.random()*4}s;`;
     s.appendChild(el);
+  }
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore, doc, getDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBafL4x-ANrbA8x9iPjIXvT57d6H0oJnuo",
+    authDomain: "sutkutusuoyunu.firebaseapp.com",
+    projectId: "sutkutusuoyunu",
+    storageBucket: "sutkutusuoyunu.firebasestorage.app",
+    messagingSenderId: "432642434528",
+    appId: "1:432642434528:web:01701181fb552769cef785"
+  };
+
+  const DEFAULT_AVATAR =
+    'data:image/svg+xml;utf8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+        <rect width="40" height="40" rx="20" fill="#1a1a24"/>
+        <circle cx="20" cy="15.5" r="6.5" fill="#555568"/>
+        <path d="M8 34c1.5-8 8-11.5 12-11.5S30.5 26 32 34" fill="#555568"/>
+      </svg>`);
+
+  const loginBtn = document.getElementById('loginButton');
+  const userPill = document.getElementById('userPill');
+  const userPillAvatar = document.getElementById('userPillAvatar');
+  const userPillNick = document.getElementById('userPillNick');
+  const userPillLogout = document.getElementById('userPillLogout');
+
+  try {
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Keep the user signed in across browser restarts/tabs until they
+    // explicitly log out (this is Firebase's default, but set it
+    // explicitly so behavior never silently changes).
+    setPersistence(auth, browserLocalPersistence).catch((e) => {
+      console.warn('Persistence setup failed:', e);
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        loginBtn.style.display = '';
+        userPill.classList.remove('show');
+        return;
+      }
+
+      let nickname = user.email || 'Oyuncu';
+      let photoURL = null;
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (snap.exists()) {
+          const d = snap.data();
+          nickname = d.nickname || nickname;
+          photoURL = d.photoURL || null;
+        }
+      } catch (e) {
+        console.warn('Profile load error:', e);
+      }
+
+      userPillAvatar.src = photoURL || DEFAULT_AVATAR;
+      userPillNick.textContent = nickname;
+      loginBtn.style.display = 'none';
+      userPill.classList.add('show');
+    });
+
+    userPillLogout.onclick = () => {
+      if (confirm('Çıkış yapmak istediğine emin misin?')) {
+        signOut(auth);
+      }
+    };
+  } catch (e) {
+    console.error('Firebase init failed', e);
   }
 </script>
 </body>
