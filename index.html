@@ -287,6 +287,7 @@
     });
 
     onAuthStateChanged(auth, async (user) => {
+      console.log('[auth] state changed, user:', user ? user.uid : null);
       if (!user) {
         loginBtn.style.display = '';
         userPill.classList.remove('show');
@@ -301,11 +302,14 @@
           const d = snap.data();
           nickname = d.nickname || nickname;
           photoURL = d.photoURL || null;
+        } else {
+          console.warn('[auth] no users/' + user.uid + ' document found');
         }
       } catch (e) {
         console.warn('Profile load error:', e);
       }
 
+      userPillAvatar.onerror = () => { userPillAvatar.onerror = null; userPillAvatar.src = DEFAULT_AVATAR; };
       userPillAvatar.src = photoURL || DEFAULT_AVATAR;
       userPillNick.textContent = nickname;
       loginBtn.style.display = 'none';

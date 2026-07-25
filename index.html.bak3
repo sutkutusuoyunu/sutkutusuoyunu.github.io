@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  body { min-height: 100vh; background: #080810; font-family: 'Inter', sans-serif; overflow-x: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem 2rem; }
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .star { position: absolute; border-radius: 50%; background: white; animation: twinkle var(--d, 3s) ease-in-out infinite var(--delay, 0s); }
+  @keyframes twinkle { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.8; } }
+
+  .page { position: relative; z-index: 1; width: 100%; max-width: 520px; display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+
+  .header { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; text-align: center; }
+  .crown-img { width: 48px; height: 48px; object-fit: contain; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  h1 { font-family: 'Cinzel Decorative', serif; font-size: clamp(1.6rem, 4.5vw, 2.8rem); font-weight: 900; line-height: 1.15; background: linear-gradient(135deg, #ff4d4d 0%, #ff9900 15%, #ffe600 30%, #44ff88 45%, #00cfff 60%, #9944ff 75%, #ff44cc 90%, #ff4d4d 100%); background-size: 300% 300%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: rainbowShift 6s ease infinite; letter-spacing: 0.03em; }
+  @keyframes rainbowShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+  .tagline { font-family: 'Cinzel', serif; font-size: 0.65rem; font-weight: 600; letter-spacing: 6px; text-transform: uppercase; color: rgba(255,255,255,0.2); }
+
+  .divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,230,0,0.4), rgba(255,100,100,0.4), rgba(100,200,255,0.4), transparent); }
+
+  .nav-cards { display: flex; flex-direction: column; gap: 0.75rem; width: 100%; }
+  .nav-card { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.4rem; background: rgba(255,255,255,0.03); border: 0.5px solid rgba(255,255,255,0.08); border-radius: 14px; text-decoration: none; transition: all 0.22s ease; position: relative; overflow: hidden; }
+  .nav-card::before { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 0.22s ease; border-radius: 14px; }
+  .nav-card.play::before { background: linear-gradient(135deg, rgba(255,77,77,0.08), rgba(255,153,0,0.08)); }
+  .nav-card.dl::before { background: linear-gradient(135deg, rgba(68,255,136,0.08), rgba(0,207,255,0.08)); }
+  .nav-card.docs::before { background: linear-gradient(135deg, rgba(153,68,255,0.08), rgba(255,68,204,0.08)); }
+  .nav-card:hover { border-color: rgba(255,255,255,0.18); transform: translateY(-2px); }
+  .nav-card:hover::before { opacity: 1; }
+
+  .card-left { display: flex; align-items: center; gap: 0.9rem; }
+  .card-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+  .play .card-icon { background: linear-gradient(135deg, rgba(255,77,77,0.2), rgba(255,153,0,0.2)); border: 0.5px solid rgba(255,120,60,0.3); }
+  .dl .card-icon { background: linear-gradient(135deg, rgba(68,255,136,0.2), rgba(0,207,255,0.2)); border: 0.5px solid rgba(50,220,180,0.3); }
+  .docs .card-icon { background: linear-gradient(135deg, rgba(153,68,255,0.2), rgba(255,68,204,0.2)); border: 0.5px solid rgba(200,80,220,0.3); }
+  .card-icon img { width: 24px; height: 24px; object-fit: contain; }
+
+  .card-title { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 600; color: rgba(255,255,255,0.85); margin-bottom: 0.15rem; letter-spacing: 0.02em; }
+  .card-desc { font-size: 0.7rem; color: rgba(255,255,255,0.28); }
+  .card-arrow { font-size: 1rem; color: rgba(255,255,255,0.15); transition: all 0.2s ease; flex-shrink: 0; }
+  .nav-card:hover .card-arrow { color: rgba(255,255,255,0.45); transform: translateX(4px); }
+
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; width: 100%; }
+  .feature-card { background: rgba(255,255,255,0.02); border: 0.5px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1.2rem 1rem; text-align: center; }
+  .feature-icon-img { width: 36px; height: 36px; object-fit: contain; margin: 0 auto 0.6rem; display: block; }
+  .feature-title { font-family: 'Cinzel', serif; font-size: 0.62rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.3rem; }
+  .f1 .feature-title { color: #ff9966; }
+  .f2 .feature-title { color: #66ffcc; }
+  .f3 .feature-title { color: #cc88ff; }
+  .feature-desc { font-size: 0.68rem; color: rgba(255,255,255,0.22); line-height: 1.5; }
+
+  .badge-row { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; width: 100%; }
+  .badge { font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 3px; text-transform: uppercase; padding: 0.35rem 0.9rem; border-radius: 999px; border: 0.5px solid; }
+  .badge.b1 { color: rgba(255,153,60,0.7); border-color: rgba(255,153,60,0.2); background: rgba(255,153,60,0.05); }
+  .badge.b2 { color: rgba(100,220,180,0.7); border-color: rgba(100,220,180,0.2); background: rgba(100,220,180,0.05); }
+  .badge.b3 { color: rgba(180,100,255,0.7); border-color: rgba(180,100,255,0.2); background: rgba(180,100,255,0.05); }
+
+  .footer-line { font-size: 0.6rem; letter-spacing: 2px; color: rgba(255,255,255,0.1); font-family: 'Cinzel', serif; text-transform: uppercase; }
+
+  /* login button */
+  #loginButton {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    transition: all 0.22s ease;
+  }
+  #loginButton:hover {
+    color: #fff;
+    border-color: rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-1px);
+  }
+
+  #userPill {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    display: none;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: 'Cinzel', serif;
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    padding: 0.4rem 0.5rem 0.4rem 0.4rem;
+    border-radius: 999px;
+  }
+  #userPill.show { display: flex; }
+  #userPill img {
+    width: 26px; height: 26px; border-radius: 50%;
+    object-fit: cover; background: rgba(255,255,255,0.08);
+    border: 0.5px solid rgba(255,255,255,0.15);
+  }
+  #userPill .nick {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.8);
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #userPill button {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid rgba(255,255,255,0.12);
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  #userPill button:hover {
+    color: #fff;
+    border-color: rgba(255,90,90,0.5);
+    background: rgba(255,90,90,0.12);
+  }
+
+  @media (max-width: 480px) {
+    .features-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 1.6rem; }
+    #loginButton { top: 14px; right: 14px; font-size: 0.62rem; padding: 0.45rem 0.9rem; }
+    #userPill { top: 14px; right: 14px; }
+    #userPill .nick { max-width: 70px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<a id="loginButton" href="https://sutkutusuoyunu.github.io/login/">Giriş Yap</a>
+
+<div id="userPill">
+  <img id="userPillAvatar" src="" alt="">
+  <span class="nick" id="userPillNick"></span>
+  <button id="userPillLogout">Çıkış</button>
+</div>
+
+<div class="page">
+  <div class="header">
+    <img src="crown.png" alt="Crown" class="crown-img">
+    <h1>Süt Kutusu<br>Oyunu</h1>
+    <p class="tagline">Siteler</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <nav class="nav-cards">
+    <a class="nav-card play" href="https://sutkutusuoyunu.github.io/play/">
+      <div class="card-left">
+        <div class="card-icon"><img src="gaming.png" alt="Play"></div>
+        <div>
+          <div class="card-title">Play Süt Kutusu Oyunu 1</div>
+          <div class="card-desc">Web versiyon</div>
+        </div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a class="nav-card dl" href="https://sutkutusuoyunu.github.io/downloads/">
+      <div class="card-left">
+        <div class="card-icon"><img src="download.png" alt="Download"></div>
+        <div>
+          <div class="card-title">Downloads</div>
+          <div class="card-desc">Süt Kutusu Oyunu İndir</div>
+        </div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a class="nav-card docs" href="https://sutkutusuoyunu.github.io/documentation/">
+      <div class="card-left">
+        <div class="card-icon"><img src="docs.png" alt="Documentation"></div>
+        <div>
+          <div class="card-title">Documentation ve Forum</div>
+          <div class="card-desc">Forumumuz</div>
+        </div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+  </nav>
+
+  <!-- Extra gap between nav links and feature squares -->
+  <div style="height: 0.75rem;"></div>
+
+  <div class="features-grid">
+    <div class="feature-card f1">
+      <img src="fire.png" alt="Sürükleyici" class="feature-icon-img">
+      <div class="feature-title">Sürükleyici</div>
+      <div class="feature-desc">Eşsiz bir süt kutusu deneyimi</div>
+    </div>
+    <div class="feature-card f2">
+      <img src="lightning.png" alt="Hızlı" class="feature-icon-img">
+      <div class="feature-title">Hızlı</div>
+      <div class="feature-desc">sadece 3 günde yapıldı</div>
+    </div>
+    <div class="feature-card f3">
+      <img src="free.png" alt="Ücretsiz" class="feature-icon-img">
+      <div class="feature-title">Ücretsiz</div>
+      <div class="feature-desc">Tamemen ücretsiz ve açık kaynak</div>
+    </div>
+  </div>
+
+  <div class="badge-row">
+    <span class="badge b1">Tarayıcı Oyunu</span>
+    <span class="badge b2">Türkçe Yapım</span>
+    <span class="badge b3">Açık Kaynak</span>
+  </div>
+
+  <p class="footer-line">© Süt Kutusu Oyunu — Tüm hakları saklıdır</p>
+</div>
+
+<script>
+  const s = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const el = document.createElement('div');
+    el.className = 'star';
+    const sz = Math.random() * 2 + 0.5;
+    el.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:-${Math.random()*4}s;`;
+    s.appendChild(el);
+  }
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore, doc, getDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBafL4x-ANrbA8x9iPjIXvT57d6H0oJnuo",
+    authDomain: "sutkutusuoyunu.firebaseapp.com",
+    projectId: "sutkutusuoyunu",
+    storageBucket: "sutkutusuoyunu.firebasestorage.app",
+    messagingSenderId: "432642434528",
+    appId: "1:432642434528:web:01701181fb552769cef785"
+  };
+
+  const DEFAULT_AVATAR =
+    'data:image/svg+xml;utf8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+        <rect width="40" height="40" rx="20" fill="#1a1a24"/>
+        <circle cx="20" cy="15.5" r="6.5" fill="#555568"/>
+        <path d="M8 34c1.5-8 8-11.5 12-11.5S30.5 26 32 34" fill="#555568"/>
+      </svg>`);
+
+  const loginBtn = document.getElementById('loginButton');
+  const userPill = document.getElementById('userPill');
+  const userPillAvatar = document.getElementById('userPillAvatar');
+  const userPillNick = document.getElementById('userPillNick');
+  const userPillLogout = document.getElementById('userPillLogout');
+
+  try {
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Keep the user signed in across browser restarts/tabs until they
+    // explicitly log out (this is Firebase's default, but set it
+    // explicitly so behavior never silently changes).
+    setPersistence(auth, browserLocalPersistence).catch((e) => {
+      console.warn('Persistence setup failed:', e);
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        loginBtn.style.display = '';
+        userPill.classList.remove('show');
+        return;
+      }
+
+      let nickname = user.email || 'Oyuncu';
+      let photoURL = null;
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (snap.exists()) {
+          const d = snap.data();
+          nickname = d.nickname || nickname;
+          photoURL = d.photoURL || null;
+        }
+      } catch (e) {
+        console.warn('Profile load error:', e);
+      }
+
+      userPillAvatar.src = photoURL || DEFAULT_AVATAR;
+      userPillNick.textContent = nickname;
+      loginBtn.style.display = 'none';
+      userPill.classList.add('show');
+    });
+
+    userPillLogout.onclick = () => {
+      if (confirm('Çıkış yapmak istediğine emin misin?')) {
+        signOut(auth);
+      }
+    };
+  } catch (e) {
+    console.error('Firebase init failed', e);
+  }
+</script>
+</body>
+</html>
