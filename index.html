@@ -30,6 +30,7 @@
   .nav-card.play::before { background: linear-gradient(135deg, rgba(255,77,77,0.08), rgba(255,153,0,0.08)); }
   .nav-card.dl::before { background: linear-gradient(135deg, rgba(68,255,136,0.08), rgba(0,207,255,0.08)); }
   .nav-card.docs::before { background: linear-gradient(135deg, rgba(153,68,255,0.08), rgba(255,68,204,0.08)); }
+  .nav-card.ffmpeg::before { background: linear-gradient(135deg, rgba(0,207,255,0.08), rgba(68,255,136,0.08)); }
   .nav-card:hover { border-color: rgba(255,255,255,0.18); transform: translateY(-2px); }
   .nav-card:hover::before { opacity: 1; }
 
@@ -38,6 +39,7 @@
   .play .card-icon { background: linear-gradient(135deg, rgba(255,77,77,0.2), rgba(255,153,0,0.2)); border: 0.5px solid rgba(255,120,60,0.3); }
   .dl .card-icon { background: linear-gradient(135deg, rgba(68,255,136,0.2), rgba(0,207,255,0.2)); border: 0.5px solid rgba(50,220,180,0.3); }
   .docs .card-icon { background: linear-gradient(135deg, rgba(153,68,255,0.2), rgba(255,68,204,0.2)); border: 0.5px solid rgba(200,80,220,0.3); }
+  .ffmpeg .card-icon { background: linear-gradient(135deg, rgba(0,207,255,0.2), rgba(68,255,136,0.2)); border: 0.5px solid rgba(60,200,220,0.3); }
   .card-icon img { width: 24px; height: 24px; object-fit: contain; }
 
   .card-title { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 600; color: rgba(255,255,255,0.85); margin-bottom: 0.15rem; letter-spacing: 0.02em; }
@@ -195,6 +197,16 @@
         <div>
           <div class="card-title">Documentation ve Forum</div>
           <div class="card-desc">Forumumuz</div>
+        </div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a class="nav-card ffmpeg" href="https://sutkutusuoyunu.github.io/ffmpeg/">
+      <div class="card-left">
+        <div class="card-icon"><img src="ffmpeg.png" alt="Video Compressor"></div>
+        <div>
+          <div class="card-title">Video Compressor!!</div>
+          <div class="card-desc">Video</div>
         </div>
       </div>
       <div class="card-arrow">→</div>
