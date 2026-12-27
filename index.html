@@ -20,6 +20,7 @@ a{color:#7fd4ff;text-decoration:none}a:hover{text-decoration:underline}
 .shell{position:relative;max-width:1100px;margin:20px auto;background:#202123;border:1px solid #34353a;border-radius:8px;overflow:hidden}
 header{text-align:center;padding:44px 16px;background:radial-gradient(ellipse at top,#2b1f4d,#0d0d18 70%)}
 header img{width:52px;height:52px}
+header img.banner{display:block;width:100%;height:auto;margin-top:20px;border:1px solid #38393f;border-radius:6px}
 h1{font:900 clamp(1.8rem,6vw,3.2rem)/1.2 "Cinzel Decorative",serif;background:linear-gradient(90deg,#ff4d4d,#ff9900,#ffe600,#44ff88,#00cfff,#9944ff,#ff44cc);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bar{display:flex;flex-wrap:wrap;align-items:center;background:#2c2d31;padding:0 8px;border-top:3px solid #9944ff}
 .bar>a{color:#eee;padding:11px 13px;font:600 .85rem Cinzel,serif}
@@ -46,7 +47,8 @@ dialog{margin:auto}dialog button{color:#fff}
 <body>
 <div class="stars" id="stars"></div>
 <div class="shell">
-<header><img src="/crown.png" alt=""><h1>Süt Kutusu Oyunu</h1></header>
+<header><img src="/crown.png" alt=""><h1>Süt Kutusu Oyunu</h1>
+<img class="banner" src="/banner.png" alt="Süt Kutusu Oyunu banner" onerror="this.remove()"></header>
 <nav class="bar">
 <a href="/" aria-current="page">Home</a><a href="#new">What's New</a><a href="/downloads/">Downloads</a><a href="/documentation/">Forum</a><a href="/profile/">Profile</a>
 <div id="account"><a id="loginButton" href="/login/">Giriş Yap</a>
