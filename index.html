@@ -42,6 +42,8 @@ footer{text-align:center;padding:14px;background:#2c2d31;font-size:.8rem}
 dialog{margin:auto}dialog button{color:#fff}
 :focus-visible{outline:2px solid #ffe600}
 @media(max-width:760px){main{grid-template-columns:1fr}.shell{margin:0;border-radius:0}}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--min,110px),1fr));gap:10px;padding:14px}
+.shots img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
 </style>
 </head>
 <body>
@@ -50,7 +52,7 @@ dialog{margin:auto}dialog button{color:#fff}
 <header><img src="/crown.png" alt=""><h1>Süt Kutusu Oyunu</h1>
 <img class="banner" src="/banner.png" alt="Süt Kutusu Oyunu banner" onerror="this.remove()"></header>
 <nav class="bar">
-<a href="/" aria-current="page">Home</a><a href="#new">What's New</a><a href="/downloads/">Downloads</a><a href="/documentation/">Forum</a><a href="/profile/">Profile</a>
+<a href="/" aria-current="page">Home</a><a href="#new">What's New</a><a href="/downloads/">Downloads</a><a href="/documentation/">Forum</a><a href="/gallery/">Gallery</a><a href="/profile/">Profile</a>
 <div id="account"><a id="loginButton" href="/login/">Giriş Yap</a>
 <div id="userPill"><img id="userPillAvatar" src="" alt=""><span id="userPillNick"></span><button id="userPillLogout">Çıkış</button></div></div>
 </nav>
@@ -72,6 +74,9 @@ dialog{margin:auto}dialog button{color:#fff}
 <div class="row"><img src="/free.png" alt=""><span><b>Ücretsiz</b><small>Tamemen ücretsiz ve açık kaynak</small></span></div>
 </section>
 <section class="block"><div class="tags"><span>Tarayıcı Oyunu</span><span>Türkçe Yapım</span><span>Açık Kaynak</span></div></section>
+<section class="block"><h2>Gallery</h2>
+<div class="shots" id="latest">Yükleniyor...</div>
+<a class="row" href="/gallery/"><b>Tüm görseller →</b></a></section>
 </aside></main>
 <footer>© Süt Kutusu Oyunu — Tüm hakları saklıdır
 <p style="text-align:center">
@@ -177,6 +182,10 @@ dialog{margin:auto}dialog button{color:#fff}
   } catch (e) {
     console.error('Firebase init failed', e);
   }
+</script>
+<script type="module">
+import { showShots } from "/gallery/gallery.js";
+showShots(document.getElementById('latest'), 4);
 </script>
 </body>
 </html>
